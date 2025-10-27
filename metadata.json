@@ -1,0 +1,5 @@
+{
+  "name": "Superspace Clone",
+  "description": "A clone of the Superside Superspace platform, allowing users to manage creative projects, explore trending ideas, and generate detailed project briefs with the help of an AI assistant powered by the Gemini API.",
+  "requestFramePermissions": []
+}
