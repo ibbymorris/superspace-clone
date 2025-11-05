@@ -2,11 +2,7 @@
 import { GoogleGenAI } from "@google/genai";
 
 export async function generateBrief(idea: string): Promise<string> {
-  if (!process.env.API_KEY) {
-    console.error("API_KEY environment variable not set.");
-    return "Error: API key is not configured. Please set the API_KEY environment variable.";
-  }
-
+  // Per coding guidelines, API_KEY is assumed to be available in process.env.
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
   const prompt = `
@@ -36,6 +32,7 @@ export async function generateBrief(idea: string): Promise<string> {
     return response.text;
   } catch (error) {
     console.error("Error generating brief with Gemini API:", error);
-    return "An error occurred while generating the brief. Please try again.";
+    // Throw an error to allow the calling component's catch block to handle it.
+    throw new Error("An error occurred while generating the brief. Please try again.");
   }
 }
